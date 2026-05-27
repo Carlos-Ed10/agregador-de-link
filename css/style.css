@@ -4,6 +4,31 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    font-family: "Inter", sans-serif;
+}
+
+:root {
+    --cor-texto: #fafafa;
+    --bg-imagem: url('../assets/Background.jpg');
+    --main-border: 1px solid #62c7f780;
+    --main-bg: linear-gradient(#fafafa11, #fafafa80);
+    --link-border: 1px solid #00000080;
+    --link-bg: #46454556;
+    --link-texto: #161616;
+    --link-bg-hover: #2b2b2b;
+    --btn-troca-bg: #fafafa20;
+}
+
+body.light {
+    --cor-texto: #fafafa;
+    --bg-imagem: var(--bg-imagem);
+    --main-border: 1px solid #fafafa80;
+    --main-bg: linear-gradient(#fafafa20, #fafafa80);
+    --link-border: 1px solid #fafafa80;
+    --link-bg: #d1d1d180;
+    --link-texto: #fafafa;
+    --link-bg-hover: #d1d1d1;
+    --btn-troca-bg: #1a1a1a;
 }
 
 h1,
@@ -27,8 +52,8 @@ body {
 main {
     width: 300px;
     padding: 4.75rem 1rem 1rem 1rem;
-    border: 1px solid #00000080;
-    background-image: linear-gradient(#fafafa20, #7999f180);
+    border: var(--main-bg);
+    background-image: var(--main-bg);
     backdrop-filter: blur(2px);
     position: relative;
     border-radius: 1rem;
@@ -64,7 +89,7 @@ main {
             border-radius: 50%;
             overflow: hidden;
             backface-visibility: hidden;
-            transition: trasform 300ms ease;
+            transition: transform 300ms ease;
 
             img {
                 width: 100%;
@@ -103,10 +128,10 @@ main {
                 justify-content: center;
                 align-items: center;
                 gap: .5rem;
-                border: 1px solid #fafafa80;
+                border: var(--link-border);
                 border-radius: .5rem;
-                background-color: #fafafa20;
-                color: #000000;
+                background-color: var(--link-bg);
+                color: var(--link-texto);
                 text-decoration: none;
                 transition: 300ms;
 
@@ -120,5 +145,23 @@ main {
                 }
             }
         }
+    }
+}
+
+#TrocaTema {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    border: var(--main-border);
+    background-color: var(--btn-troca-bg);
+    color: var(--cor-texto);
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    cursor: pointer;
+    transition: 300ms all;
+
+    &:hover {
+        transform: scale(1.1);
     }
 }
